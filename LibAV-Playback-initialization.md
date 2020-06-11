@@ -8,8 +8,8 @@ Note 3 types of video streams are supported: media files, USB cameras and IP vid
 ## 2018 setup, ffmpeg 3.1.4, player used 2 threads: packet reader & frame decompressor:
 
 	// options for all stream types:
-	av_dict_set(&mp_opts, "threads", "1", 0);					// if multi-threading is needed, do it
-	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );		// ffplay sets this
+	av_dict_set(&mp_opts, "threads", "1", 0);              // if multi-threading is needed, do it
+	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );  // ffplay sets this
 	av_dict_set( &mp_opts, "max_delay", "500000", 0 );	
 	av_dict_set( &mp_opts, "sync", "video", 0 );	
 	av_dict_set( &mp_opts, "hwaccel", "none", 0 );	
@@ -60,8 +60,8 @@ Note 3 types of video streams are supported: media files, USB cameras and IP vid
 ## 2019 setup, ffmpeg 3.2.2, player used 1 thread: packet reader, frame decompressor combined:
 
 	// options for all stream types:
-	av_dict_set(&mp_opts, "threads", "1", 0);					// if multi-threading is needed, do it
-	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );		// ffplay sets this
+	av_dict_set(&mp_opts, "threads", "1", 0);                // if multi-threading is needed, do it
+	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );    // ffplay sets this
 	av_dict_set( &mp_opts, "sync", "video", 0 );	
 	av_dict_set( &mp_opts, "hwaccel", "none", 0 );	
 	av_dict_set( &mp_opts, "fflags", "discardcorrupt", 0 );	// works, sets flag in mp_format_context
@@ -122,7 +122,7 @@ Note 3 types of video streams are supported: media files, USB cameras and IP vid
 
 		if (m_max_buffering_delay < 0.0f)
 		{
-			av_dict_set( &mp_opts, "max_delay", "0", 0 );				// no IP stream buffering
+			av_dict_set( &mp_opts, "max_delay", "0", 0 ); // no IP stream buffering
 		}
 		else // must have a m_max_buffering_delay set; recommended to use 0.1f for UDP IP streams
 		{
@@ -136,8 +136,8 @@ Note 3 types of video streams are supported: media files, USB cameras and IP vid
 ## 2020 setup, ffmpeg 4.2.3, player still 1 thread
 
 	// options for all stream types:
-	av_dict_set(&mp_opts, "threads", "auto", 0);				// if multi-threading is needed, do it
-	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );		// ffplay sets this
+	av_dict_set(&mp_opts, "threads", "auto", 0);		// if multi-threading is needed, do it
+	av_dict_set( &mp_opts, "refcounted_frames", "1", 0 );	// ffplay sets this
 	av_dict_set( &mp_opts, "sync", "video", 0 );	
 	av_dict_set( &mp_opts, "fflags", "discardcorrupt", 0 );	// works, sets flag in mp_format_context
 
@@ -145,7 +145,7 @@ Note 3 types of video streams are supported: media files, USB cameras and IP vid
 	{
 	case 0: // media file
 		av_dict_set( &mp_opts, "framerate", "24", 0 );
-		av_dict_set( &mp_opts, "scan_all_pmts", "1", 0 );		// ffplay uses this flag
+		av_dict_set( &mp_opts, "scan_all_pmts", "1", 0 ); // ffplay uses this flag
 		break;
 	case 1:	// usb cam
 		if (usb_format)

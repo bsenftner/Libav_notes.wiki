@@ -1,6 +1,3 @@
-
-# LibAV Playback initialization
-
 As ffmpeg versions advance, the necessary settings to configure playback vary with each release.
 Here is a brief summary and description of the methods used by a LibAV based video player
 that ignores audio, featuring as fast as possible video frame decompression for display.
